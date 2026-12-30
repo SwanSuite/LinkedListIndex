@@ -1,12 +1,12 @@
-# SwanListIndex
+# LinkedListIndex
 
-SwanListIndex — пакет Swift в составе SwanSuite для подключения живых поисковых индексов к существующим спискам. Пакет использует SwanList от 1.2 и SwanTree от 1.2 в пределах серии 1.x.
+LinkedListIndex — пакет Swift в составе SwanSuite для подключения живых поисковых индексов к существующим спискам. Пакет использует LinkedList от 1.0 и Strees от 1.0 в пределах серии 1.x.
 
 [![Swift 6](https://img.shields.io/badge/Swift-6-F49124.svg)](https://www.swift.org/)
 [![Swift Package Manager](https://img.shields.io/badge/Swift_Package_Manager-compatible-52B1F4.svg)](https://www.swift.org/documentation/package-manager/)
 [![Platforms](https://img.shields.io/badge/platforms-macOS_%7C_iOS_%7C_tvOS_%7C_watchOS-52B1F4.svg)](#требования)
-![Repository Size](https://img.shields.io/github/repo-size/SwanSuite/SwanListIndex?color=lightgray)
-[![GitHub release](https://img.shields.io/github/v/release/SwanSuite/SwanListIndex?color=52B1F4)](https://github.com/SwanSuite/SwanListIndex/releases)
+![Repository Size](https://img.shields.io/github/repo-size/SwanSuite/LinkedListIndex?color=lightgray)
+[![GitHub release](https://img.shields.io/github/v/release/SwanSuite/LinkedListIndex?color=52B1F4)](https://github.com/SwanSuite/LinkedListIndex/releases)
 
 [![English](https://img.shields.io/badge/Language-English-EBAC73.svg)](README.md)
 
@@ -23,20 +23,20 @@ Swift 6.0 или новее.
 
 ## Подключение
 
-Добавьте пакет в Xcode и подключите `SwanListIndex` либо добавьте зависимость в манифест Swift-пакета.
+Добавьте пакет в Xcode и подключите `LinkedListIndex` либо добавьте зависимость в манифест Swift-пакета.
 
 ```swift
-.package(url: "https://github.com/SwanSuite/SwanListIndex", from: "1.1.0")
+.package(url: "https://github.com/SwanSuite/LinkedListIndex", from: "1.0.0")
 ```
 
 ## Индекс для существующего списка
 
-Импортируйте SwanList и SwanListIndex, чтобы проиндексировать любое поле `Comparable & Sendable` у элементов `List`. Храните возвращённый индекс, пока он нужен. У одного списка может быть несколько индексов по разным полям.
+Импортируйте LinkedList и LinkedListIndex, чтобы проиндексировать любое поле `Comparable & Sendable` у элементов `List`. Храните возвращённый индекс, пока он нужен. У одного списка может быть несколько индексов по разным полям.
 
 ```swift
 import SwanCore
-import SwanListIndex
-import SwanList
+import LinkedListIndex
+import LinkedList
 
 struct Person: Sendable {
     let id: Int
@@ -65,7 +65,7 @@ let matches = byName.values(forKey: "Мария")
 
 ## Поиск по префиксу
 
-Вызовите `makePrefixIndex(by:)` для поля типа `String`. Индекс ищет по префиксному дереву SwanTree и отслеживает вставки, удаления и изменения через `modifyValue(of:_:)`.
+Вызовите `makePrefixIndex(by:)` для поля типа `String`. Индекс ищет по префиксному дереву Strees и отслеживает вставки, удаления и изменения через `modifyValue(of:_:)`.
 
 ```swift
 let byNamePrefix = people.makePrefixIndex(by: \.name)

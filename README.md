@@ -1,12 +1,12 @@
-# SwanListIndex
+# LinkedListIndex
 
-SwanListIndex is a Swift package in SwanSuite for attaching live search indexes to existing lists. It uses SwanList 1.2 or later and SwanTree 1.2 or later within their 1.x series.
+LinkedListIndex is a Swift package in SwanSuite for attaching live search indexes to existing lists. It uses LinkedList 1.0 or later and Strees 1.0 or later within their 1.x series.
 
 [![Swift 6](https://img.shields.io/badge/Swift-6-F49124.svg)](https://www.swift.org/)
 [![Swift Package Manager](https://img.shields.io/badge/Swift_Package_Manager-compatible-52B1F4.svg)](https://www.swift.org/documentation/package-manager/)
 [![Platforms](https://img.shields.io/badge/platforms-macOS_%7C_iOS_%7C_tvOS_%7C_watchOS-52B1F4.svg)](#requirements)
-![Repository Size](https://img.shields.io/github/repo-size/SwanSuite/SwanListIndex?color=lightgray)
-[![GitHub release](https://img.shields.io/github/v/release/SwanSuite/SwanListIndex?color=52B1F4)](https://github.com/SwanSuite/SwanListIndex/releases)
+![Repository Size](https://img.shields.io/github/repo-size/SwanSuite/LinkedListIndex?color=lightgray)
+[![GitHub release](https://img.shields.io/github/v/release/SwanSuite/LinkedListIndex?color=52B1F4)](https://github.com/SwanSuite/LinkedListIndex/releases)
 
 [![Русский](https://img.shields.io/badge/Language-%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-52B1F4.svg)](README.ru.md)
 
@@ -23,20 +23,20 @@ Swift 6.0 or later.
 
 ## Installation
 
-Add the package in Xcode and link `SwanListIndex`, or add it to your Swift package dependencies.
+Add the package in Xcode and link `LinkedListIndex`, or add it to your Swift package dependencies.
 
 ```swift
-.package(url: "https://github.com/SwanSuite/SwanListIndex", from: "1.1.0")
+.package(url: "https://github.com/SwanSuite/LinkedListIndex", from: "1.0.0")
 ```
 
 ## Index an existing list
 
-Import SwanList and SwanListIndex to index any `Comparable & Sendable` field of a `List`. Keep the returned index alive for as long as it is needed. Several indexes can track different fields of the same list.
+Import LinkedList and LinkedListIndex to index any `Comparable & Sendable` field of a `List`. Keep the returned index alive for as long as it is needed. Several indexes can track different fields of the same list.
 
 ```swift
 import SwanCore
-import SwanListIndex
-import SwanList
+import LinkedListIndex
+import LinkedList
 
 struct Person: Sendable {
     let id: Int
@@ -65,7 +65,7 @@ Use `modifyValue(of:_:)` for edits to indexed fields, including edits to referen
 
 ## Search by prefix
 
-Use `makePrefixIndex(by:)` on a `String` field. The index searches a SwanTree trie and tracks insertions, removals, and changes made through `modifyValue(of:_:)`.
+Use `makePrefixIndex(by:)` on a `String` field. The index searches a Strees trie and tracks insertions, removals, and changes made through `modifyValue(of:_:)`.
 
 ```swift
 let byNamePrefix = people.makePrefixIndex(by: \.name)

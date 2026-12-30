@@ -1,13 +1,13 @@
 //
 //  ListIndex.swift
-//  SwanListIndex
+//  LinkedListIndex
 //
 //  Copyright © 2026 SwanSuite. Licensed under the MIT License.
 //
 
 import SwanCore
-@_spi(ListObservation) import SwanList
-import SwanTree
+@_spi(ListObservation) import LinkedList
+import Strees
 
 /// A live index over a field in a list. Equal keys can map to multiple elements.
 ///

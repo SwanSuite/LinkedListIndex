@@ -3,7 +3,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "SwanListIndex",
+    name: "LinkedListIndex",
     platforms: [
         .macOS(.v13),
         .iOS(.v16),
@@ -11,30 +11,30 @@ let package = Package(
         .watchOS(.v9)
     ],
     products: [
-        .library(name: "SwanListIndex", targets: ["SwanListIndex"])
+        .library(name: "LinkedListIndex", targets: ["LinkedListIndex"])
     ],
     dependencies: [
         .package(url: "https://github.com/SwanSuite/SwanCore", from: "1.1.0"),
-        .package(url: "https://github.com/SwanSuite/SwanList", from: "1.2.0"),
-        .package(url: "https://github.com/SwanSuite/SwanTree", from: "1.2.0")
+        .package(url: "https://github.com/SwanSuite/LinkedList", from: "1.0.0"),
+        .package(url: "https://github.com/SwanSuite/Strees", from: "1.0.0")
     ],
     targets: [
         .target(
-            name: "SwanListIndex",
+            name: "LinkedListIndex",
             dependencies: [
                 .product(name: "SwanCore", package: "SwanCore"),
-                .product(name: "SwanList", package: "SwanList"),
-                .product(name: "SwanTree", package: "SwanTree")
+                .product(name: "LinkedList", package: "LinkedList"),
+                .product(name: "Strees", package: "Strees")
             ],
             path: "Sources"
         ),
         .testTarget(
-            name: "SwanListIndexTests",
+            name: "LinkedListIndexTests",
             dependencies: [
-                "SwanListIndex",
+                "LinkedListIndex",
                 .product(name: "SwanCore", package: "SwanCore"),
-                .product(name: "SwanList", package: "SwanList"),
-                .product(name: "SwanTree", package: "SwanTree")
+                .product(name: "LinkedList", package: "LinkedList"),
+                .product(name: "Strees", package: "Strees")
             ],
             path: "Tests"
         )

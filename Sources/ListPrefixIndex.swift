@@ -1,13 +1,13 @@
 //
 //  ListPrefixIndex.swift
-//  SwanListIndex
+//  LinkedListIndex
 //
 //  Copyright © 2026 SwanSuite. Licensed under the MIT License.
 //
 
 import SwanCore
-@_spi(ListObservation) import SwanList
-import SwanTree
+@_spi(ListObservation) import LinkedList
+import Strees
 
 /// A live prefix index over a string field. Equal keys can map to multiple elements.
 ///

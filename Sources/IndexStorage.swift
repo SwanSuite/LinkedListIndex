@@ -1,13 +1,13 @@
 //
 //  IndexStorage.swift
-//  SwanListIndex
+//  LinkedListIndex
 //
 //  Copyright © 2026 SwanSuite. Licensed under the MIT License.
 //
 
 import SwanCore
-import SwanList
-import SwanTree
+import LinkedList
+import Strees
 
 final class IndexStorage<Item: Sendable, Key: Comparable & Sendable>: @unchecked Sendable {
     // Buckets store element identities. Lookups read payloads under the list lock.

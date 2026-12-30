@@ -1,6 +1,6 @@
 //
 //  ListIndexTests.swift
-//  SwanListIndex
+//  LinkedListIndex
 //
 //  Copyright © 2026 SwanSuite. Licensed under the MIT License.
 //
@@ -8,9 +8,9 @@
 import Dispatch
 import Foundation
 import SwanCore
-import SwanListIndex
-import SwanList
-import SwanTree
+import LinkedListIndex
+import LinkedList
+import Strees
 import Testing
 import os
 
